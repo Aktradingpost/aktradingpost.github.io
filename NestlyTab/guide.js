@@ -1,4 +1,4 @@
-// NestlyTab v1.8.3 — User Guide: "Save as PDF / Print" button
+// NestlyTab v1.8.4 — User Guide: "Save as PDF / Print" button
 document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('printGuideBtn');
     if (btn) {
