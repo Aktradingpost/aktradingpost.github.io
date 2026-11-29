@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NestlyTab — Your Privacy-First Bookmark Organizer for Chrome</title>
+<meta name="description" content="NestlyTab turns your Chrome new tab into a colorful, column-based bookmark organizer. Everything stays on your computer — no accounts, no tracking.">
+<link rel="icon" type="image/png" href="assets/icon-48.png">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        color: #333;
+        background: #f6f7fb;
+        line-height: 1.6;
+    }
+    a { color: #5468d4; }
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        text-align: center;
+        padding: 56px 20px 120px;
+    }
+    .hero img.logo { width: 88px; height: 88px; border-radius: 20px; background: #fff; padding: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .hero h1 { font-size: 46px; margin: 16px 0 6px; letter-spacing: -0.5px; }
+    .hero p.tag { font-size: 20px; opacity: 0.95; max-width: 640px; margin: 0 auto 26px; }
+    .cta {
+        display: inline-block;
+        background: #fff;
+        color: #5a3fb0;
+        font-weight: 700;
+        font-size: 17px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        text-decoration: none;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .cta:hover { background: #f1edff; }
+    .hero .small { display: block; margin-top: 12px; font-size: 14px; opacity: 0.9; }
+    .shot {
+        max-width: 1100px;
+        margin: -90px auto 0;
+        padding: 0 20px;
+    }
+    .shot img {
+        width: 100%;
+        border-radius: 14px;
+        box-shadow: 0 20px 50px rgba(40, 30, 90, 0.25);
+        border: 1px solid #e4e4f0;
+        display: block;
+        background: #fff;
+    }
+    main { max-width: 1000px; margin: 0 auto; padding: 50px 20px 30px; }
+    h2 { font-size: 30px; text-align: center; margin-bottom: 8px; color: #2d2d48; }
+    .sub { text-align: center; color: #666; margin-bottom: 30px; }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin-bottom: 56px;
+    }
+    .card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        border: 1px solid #ececf4;
+    }
+    .card .icon { font-size: 28px; }
+    .card h3 { font-size: 17px; margin: 6px 0 4px; color: #2d2d48; }
+    .card p { color: #555; font-size: 15px; }
+    .privacy {
+        background: #fff;
+        border-radius: 16px;
+        padding: 30px;
+        border: 2px solid #d9d2fb;
+        margin-bottom: 56px;
+        text-align: center;
+    }
+    .privacy p { max-width: 680px; margin: 0 auto; color: #444; }
+    .help {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin-bottom: 40px;
+    }
+    .help a.card { text-decoration: none; display: block; transition: transform 0.15s, box-shadow 0.15s; }
+    .help a.card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    .help a.card span.go { color: #5468d4; font-weight: 600; font-size: 14px; }
+    .start {
+        background: #fff;
+        border-radius: 16px;
+        padding: 28px 30px;
+        border: 1px solid #ececf4;
+        margin-bottom: 56px;
+    }
+    .start ol { margin: 10px 0 0 22px; }
+    .start li { margin-bottom: 8px; }
+    footer {
+        text-align: center;
+        color: #777;
+        font-size: 14px;
+        padding: 26px 20px 40px;
+    }
+    @media (max-width: 600px) {
+        .hero h1 { font-size: 36px; }
+        .hero p.tag { font-size: 17px; }
+    }
+</style>
+</head>
+<body>
+
+<header class="hero">
+    <img class="logo" src="assets/icon-128.png" alt="NestlyTab logo">
+    <h1>NestlyTab</h1>
+    <p class="tag">Turn your Chrome new tab into a colorful, organized home for all your favorite websites.</p>
+    <a class="cta" href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc" target="_blank" rel="noopener">Add to Chrome — it's free</a>
+    <span class="small">Version 1.8.2 · Works in Google Chrome</span>
+</header>
+
+<div class="shot">
+    <img src="assets/nestlytab-screenshot.jpg" alt="NestlyTab showing bookmarks organized in colored columns, with a Today checklist">
+</div>
+
+<main>
+    <h2>Everything in one place</h2>
+    <p class="sub">Open a new tab and your bookmarks are right there — organized your way.</p>
+
+    <div class="grid">
+        <div class="card"><div class="icon">🗂️</div><h3>Columns and tabs</h3><p>Group sites into colored columns, and keep separate tabs for Personal, Work, Shopping — anything you like.</p></div>
+        <div class="card"><div class="icon">💾</div><h3>Save open tabs</h3><p>Save every open tab — or just the ones you pick — into a column with one click. Or press <strong>S</strong>.</p></div>
+        <div class="card"><div class="icon">🧩</div><h3>Toolbar button</h3><p>Save the page you're on into any tab and column, without leaving the page.</p></div>
+        <div class="card"><div class="icon">🔍</div><h3>Search everything</h3><p>Find any bookmark across all your tabs in seconds.</p></div>
+        <div class="card"><div class="icon">✅</div><h3>Checklists</h3><p>Turn any column into a simple to-do list with tick boxes.</p></div>
+        <div class="card"><div class="icon">📤</div><h3>Share a column</h3><p>Copy a column as a neat list of links, or as a small file a friend can import.</p></div>
+        <div class="card"><div class="icon">↩️</div><h3>Undo</h3><p>Deleted something by mistake? Click <strong>Undo</strong> and it's back.</p></div>
+        <div class="card"><div class="icon">🧹</div><h3>Clean-up tools</h3><p>Find duplicate bookmarks and check for links that no longer work.</p></div>
+        <div class="card"><div class="icon">🛟</div><h3>Backups</h3><p>14 days of automatic backups, plus backup files you can save any time.</p></div>
+    </div>
+
+    <div class="privacy">
+        <h2>🔒 Your bookmarks stay yours</h2>
+        <p>Everything NestlyTab saves stays on your own computer. There are no accounts, no servers, no ads, and no tracking. Website icons come from Chrome itself, so your bookmark list is never sent to anyone. <a href="privacy.html">Read the Privacy Policy</a>.</p>
+    </div>
+
+    <div class="start">
+        <h2 style="text-align:left;">Get started in a minute</h2>
+        <ol>
+            <li>Click <a href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc" target="_blank" rel="noopener"><strong>Add to Chrome</strong></a>, then click <strong>Add extension</strong>.</li>
+            <li>Open a new tab — NestlyTab appears.</li>
+            <li>Type a <strong>Site Name</strong>, a <strong>web address</strong> and a <strong>Column Name</strong> at the top, then click <strong>Add Link</strong>.</li>
+            <li>Or bring in your existing bookmarks: <strong>⚙️ Settings → 📚 Import Chrome Bookmarks</strong>.</li>
+        </ol>
+    </div>
+
+    <h2>Help &amp; support</h2>
+    <p class="sub">Everything you need, in plain English.</p>
+    <div class="help">
+        <a class="card" href="guide.html">
+            <div class="icon">📖</div>
+            <h3>User Guide</h3>
+            <p>Step-by-step help with an example for every feature. You can save it as a PDF too.</p>
+            <span class="go">Open the guide →</span>
+        </a>
+        <a class="card" href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc/support" target="_blank" rel="noopener">
+            <div class="icon">💬</div>
+            <h3>Ask a question</h3>
+            <p>Have a question or found a problem? Post it on NestlyTab's Support page in the Chrome Web Store.</p>
+            <span class="go">Go to Support →</span>
+        </a>
+        <a class="card" href="privacy.html">
+            <div class="icon">🔒</div>
+            <h3>Privacy Policy</h3>
+            <p>Exactly what NestlyTab does with your information (short answer: nothing leaves your computer).</p>
+            <span class="go">Read the policy →</span>
+        </a>
+    </div>
+</main>
+
+<footer>
+    © 2026 Aktradingpost · NestlyTab v1.8.2
+</footer>
+
+</body>
+</html>
