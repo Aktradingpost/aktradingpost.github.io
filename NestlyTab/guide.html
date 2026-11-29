@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/icon-48.png">
+<title>NestlyTab User Guide</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 30px 20px 60px;
+    }
+
+    .page {
+        max-width: 820px;
+        margin: 0 auto;
+    }
+
+    .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        padding: 40px;
+        margin-bottom: 24px;
+    }
+
+    h1 {
+        color: #333;
+        font-size: 32px;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    .subtitle {
+        color: #666;
+        text-align: center;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .version-badge {
+        display: block;
+        text-align: center;
+        color: #667eea;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .intro {
+        color: #555;
+        line-height: 1.8;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    /* Table of contents */
+    .toc {
+        background: #f8f9fa;
+        border-left: 4px solid #667eea;
+        padding: 20px 25px;
+        border-radius: 8px;
+        margin: 25px 0 5px;
+    }
+
+    .toc h2 {
+        font-size: 17px;
+        color: #333;
+        margin-bottom: 12px;
+    }
+
+    .toc ol {
+        margin-left: 20px;
+        columns: 2;
+        -webkit-columns: 2;
+    }
+
+    .toc li { margin-bottom: 8px; }
+
+    .toc a {
+        color: #555;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .toc a:hover { color: #667eea; text-decoration: underline; }
+
+    /* Section cards */
+    .section {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        padding: 30px 35px;
+        margin-bottom: 20px;
+        scroll-margin-top: 20px;
+    }
+
+    .section h2 {
+        color: #333;
+        font-size: 22px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .section h3 {
+        color: #444;
+        font-size: 16px;
+        margin: 18px 0 8px;
+        font-weight: 600;
+    }
+
+    .section p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 12px;
+    }
+
+    .section ul, .section ol {
+        margin: 0 0 14px 22px;
+    }
+
+    .section li {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 6px;
+    }
+
+    .section code {
+        background: #f0f0f7;
+        color: #4a3f8a;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-family: 'SFMono-Regular', Consolas, monospace;
+    }
+
+    .example-box {
+        background: #eef4ff;
+        border: 1px solid #c9d9fb;
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin: 12px 0 16px;
+    }
+
+    .example-box .label {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        padding: 2px 8px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+    }
+
+    .example-box p, .example-box li { color: #444; }
+
+    .tip-box {
+        background: #fff8e6;
+        border-left: 4px solid #f0b429;
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin: 12px 0;
+        color: #664d03;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 16px;
+        font-size: 14px;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid #eee;
+        color: #555;
+    }
+
+    th {
+        color: #333;
+        font-weight: 700;
+        background: #f8f9fa;
+    }
+
+    .privacy-guarantee {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 12px 0;
+        padding: 14px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .icon { font-size: 26px; flex-shrink: 0; }
+
+    .privacy-text strong { color: #333; display: block; margin-bottom: 3px; }
+    .privacy-text span { color: #666; font-size: 14px; }
+
+    .back-to-top {
+        display: inline-block;
+        margin-top: 4px;
+        color: #667eea;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .back-to-top:hover { text-decoration: underline; }
+
+    .footer {
+        text-align: center;
+        color: rgba(255,255,255,0.85);
+        font-size: 13px;
+        line-height: 1.9;
+        padding-top: 10px;
+    }
+
+    .footer a { color: white; font-weight: 600; }
+
+    /* v1.8.2: Save as PDF / Print button */
+    .print-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 4px 0 18px;
+    }
+    .print-btn {
+        background: #667eea;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .print-btn:hover { background: #5468d4; }
+    .print-hint { color: #777; font-size: 13px; }
+
+    /* v1.8.2: clean white pages when printing or saving as PDF */
+    @media print {
+        body { background: #fff !important; padding: 0 !important; }
+        .page { max-width: none; }
+        .container, .section {
+            box-shadow: none !important;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            padding: 18px 22px;
+        }
+        .print-bar, .back-to-top { display: none !important; }
+        .footer { color: #555 !important; }
+        .footer a { color: #333 !important; }
+        h2, h3 { break-after: avoid-page; }
+        .example-box, .tip-box, table { break-inside: avoid; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<p style="text-align:center;margin:0 0 14px;"><a href="./" style="color:#fff;font-weight:600;text-decoration:none;">← NestlyTab home</a></p>
+
+
+    <div class="container">
+        <h1>📖 NestlyTab User Guide</h1>
+        <p class="subtitle">Your Privacy-First Bookmark Organizer</p>
+        <span class="version-badge">Version 1.8.2</span>
+        <div class="print-bar">
+            <button id="printGuideBtn" class="print-btn" title="Make your own PDF copy of this guide, or print it">🖨️ Save as PDF / Print</button>
+            <span class="print-hint">In the window that opens, choose <strong>Save as PDF</strong> as the Destination.</span>
+        </div>
+        <p class="intro">NestlyTab replaces your Chrome new tab page with a fully customizable, column-based bookmark organizer. Everything is stored locally on your device — no accounts, no tracking.</p>
+
+        <div class="toc">
+            <h2>📋 What's in this guide</h2>
+            <ol>
+                <li><a href="#whats-new">What's New in 1.8.2</a></li>
+                <li><a href="#guide-pdf">Opening This Guide &amp; Saving It as a PDF</a></li>
+                <li><a href="#settings">Settings</a></li>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#layout">Understanding the Layout</a></li>
+                <li><a href="#adding-bookmarks">Adding Bookmarks</a></li>
+                <li><a href="#columns">Managing Columns</a></li>
+                <li><a href="#tabs">Managing Tabs</a></li>
+                <li><a href="#bulk-import">Bulk Import URLs</a></li>
+                <li><a href="#colors">Customizing Colors</a></li>
+                <li><a href="#search">Search</a></li>
+                <li><a href="#themes">Themes (Light &amp; Dark Mode)</a></li>
+                <li><a href="#notes">Notes on Bookmarks</a></li>
+                <li><a href="#export-import">Exporting &amp; Importing Your Data</a></li>
+                <li><a href="#auto-export">Auto-Export Backups</a></li>
+                <li><a href="#chrome-import">Importing Chrome Bookmarks</a></li>
+                <li><a href="#save-open-tabs">Save Open Tabs</a></li>
+                <li><a href="#toolbar-button">The NestlyTab Toolbar Button</a></li>
+                <li><a href="#column-menu">Column ⋯ Menu: Save Tabs Here &amp; Share</a></li>
+                <li><a href="#checklists">Checklists</a></li>
+                <li><a href="#undo">Undo a Delete</a></li>
+                <li><a href="#recent">Recently Used</a></li>
+                <li><a href="#duplicates">Find Duplicates</a></li>
+                <li><a href="#dead-links">Check for Dead Links</a></li>
+                <li><a href="#recover">Recovering Lost Data</a></li>
+                <li><a href="#quick-add">Right-Click Quick Add</a></li>
+                <li><a href="#shortcuts">Keyboard Shortcuts</a></li>
+                <li><a href="#privacy">Privacy &amp; Data Storage</a></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section" id="whats-new">
+        <h2>✨ What's New in 1.8.2</h2>
+        <ul>
+            <li><strong>📖 User Guide in Settings</strong> — click <strong>⚙️ Settings → 📖 User Guide</strong> to open this guide.</li>
+            <li><strong>🖨️ Save as PDF / Print</strong> — a button at the top of this guide lets you make your own PDF copy or print it, on clean white pages. See <a href="#guide-pdf">Opening This Guide &amp; Saving It as a PDF</a>.</li>
+            <li><strong>Roomier toolbar</strong> — the Site Name, web address, Column Name and Search boxes stretch to use the space, and the whole row is centered. On a narrow window it wraps neatly onto two lines.</li>
+        </ul>
+        <h3>Added in 1.8.1</h3>
+        <ul>
+            <li><strong>NestlyTab button in Chrome's toolbar</strong> — save the page you're on, or any of your open tabs, into any tab and column without leaving the page. See <a href="#toolbar-button">The NestlyTab Toolbar Button</a>.</li>
+            <li><strong>⋯ menu on every column</strong> — <strong>💾 Save open tabs here</strong> (tick the ones you want) and <strong>📤 Share this column</strong>. See <a href="#column-menu">Column ⋯ Menu</a>.</li>
+            <li><strong>✅ Checklists</strong> — turn any column into a to-do list with tick boxes, or make a new checklist from Settings. See <a href="#checklists">Checklists</a>.</li>
+            <li><strong>S key</strong> — press <code>S</code> to save all your open tabs.</li>
+            <li><strong>Open NestlyTab pages stay in step</strong> — if NestlyTab is open in more than one tab, a change in one (or from the toolbar button) shows up in the others.</li>
+        </ul>
+        <h3>Added in 1.8.0</h3>
+        <ul>
+            <li><strong>⚙️ Settings</strong> — the menu that used to be called "Data &amp; Backup" is now <strong>⚙️ Settings</strong>, with a new Settings section at the top and a <strong>×</strong> to close it.</li>
+            <li><strong>Open bookmarks in the same tab</strong> — a new switch in Settings. See <a href="#settings">Settings</a>.</li>
+            <li><strong>Longer bookmark names</strong> — hover over any bookmark to see its full name and web address, or turn on 2-line names in Settings.</li>
+            <li><strong>Search every tab</strong> — Search now lists matches from all your tabs. See <a href="#search">Search</a>.</li>
+            <li><strong>Edit a bookmark's web address</strong> — the ✎ pencil now changes the name and the address, and it's easier to see.</li>
+            <li><strong>Always show bookmark buttons</strong> — a Settings switch that keeps ✎ 📝 🗑️ visible on every bookmark.</li>
+            <li><strong>Column width</strong> — pick Narrow, Normal, Wide or Extra wide in Settings, or drag one column's corner to make just that column wider. The column's buttons (including 🗑️) now always fit.</li>
+            <li><strong>▾ Jump to any tab</strong> — a list of all your tabs at the end of the tabs row.</li>
+            <li><strong>🕘 Recently Used</strong> — an optional column of the last 10 bookmarks you opened.</li>
+            <li><strong>Nicer pop-up windows</strong> — questions like "Delete this column?" now appear in NestlyTab-style windows instead of Chrome's plain gray boxes.</li>
+            <li><strong>Auto-export</strong> — the Daily / Weekly choice now always stays visible.</li>
+        </ul>
+        <h3>Added in 1.7.9</h3>
+        <ul>
+            <li><strong>🗂️ Save Open Tabs</strong> — save every website you have open into a new column with one click.</li>
+            <li><strong>↩️ Undo</strong> — deleted something by mistake? Click <strong>Undo</strong> within 5 seconds to bring it back.</li>
+            <li><strong>🔍 Find Duplicates</strong> — finds websites you've saved more than once.</li>
+            <li><strong>🩺 Check for Dead Links</strong> — finds bookmarks whose websites no longer work.</li>
+            <li><strong>◀ ▶ arrows</strong> — move columns and tabs left or right with a click (no more typing numbers).</li>
+            <li><strong>🔒 Built-in Privacy Policy</strong> — the full Privacy Policy now opens right inside NestlyTab, even offline (⚙️ Settings → Help).</li>
+            <li><strong>One tidy menu</strong> — the backup, import and clean-up buttons now live in one menu (now called <strong>⚙️ Settings</strong>).</li>
+            <li><strong>14 days of automatic backups</strong> — up from 3 days.</li>
+            <li><strong>Website icons come from Chrome</strong> — they load faster, work offline, and nothing is sent to Google.</li>
+            <li><strong>Fixes</strong> — keyboard shortcuts no longer act twice or get in the way while you type, Cmd shortcuts work on a Mac, and the right-click "Add to NestlyTab" window only opens once.</li>
+        </ul>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="settings">
+        <h2>⚙️ Settings</h2>
+        <p>Click <strong>⚙️ Settings</strong> at the top right. The <strong>Settings</strong> section at the top of the menu has four switches and a column width choice. Click a switch to turn it on (✓) or off. NestlyTab remembers your choices.</p>
+        <table>
+            <tr><th>Switch</th><th>What it does</th></tr>
+            <tr><td>Open bookmarks in the same tab</td><td><strong>Off (normal):</strong> clicking a bookmark opens it in a new tab.<br><strong>On:</strong> clicking a bookmark takes you straight to that website in the same tab. Click Chrome's <strong>← Back</strong> button to return to NestlyTab.</td></tr>
+            <tr><td>Show longer bookmark names (2 lines)</td><td>Long names wrap onto two lines instead of being cut short.</td></tr>
+            <tr><td>Always show bookmark buttons (✎ 📝 🗑️)</td><td><strong>Off (normal):</strong> the ✎ edit, 📝 notes and 🗑️ delete buttons appear when you point at a bookmark.<br><strong>On:</strong> they show on every bookmark all the time.</td></tr>
+            <tr><td>Column width</td><td>Choose <strong>Narrow</strong>, <strong>Normal</strong>, <strong>Wide</strong> or <strong>Extra wide</strong>. Every column changes right away. Wider columns show more of each name.</td></tr>
+            <tr><td>↺ Reset column widths</td><td>Puts any column you widened by dragging its corner back to the chosen width. See <a href="#column-width">Column Width</a>.</td></tr>
+            <tr><td>Show "Recently Used" column</td><td>Adds a 🕘 Recently Used column at the left with the last 10 bookmarks you opened. See <a href="#recent">Recently Used</a>.</td></tr>
+        </table>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>Click <strong>⚙️ Settings</strong> → click <strong>Open bookmarks in the same tab</strong> so it's checked → click the <strong>×</strong> at the top right of the menu to close it. Now click your Gmail bookmark: Gmail opens right where NestlyTab was. Click <strong>←</strong> Back to return.</p>
+        </div>
+        <div class="tip-box">💡 Want a new tab just this once, even with "same tab" on? Click the bookmark with your <strong>mouse wheel</strong> (middle-click). Opening several selected bookmarks at once always uses new tabs.</div>
+        <h3>Closing the menu</h3>
+        <p>Click the <strong>×</strong> at the top right of the menu, click <strong>⚙️ Settings</strong> again, press <strong>esc</strong>, or click an empty spot on the page.</p>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="guide-pdf">
+        <h2>🖨️ Opening This Guide &amp; Saving It as a PDF</h2>
+        <h3>Two ways to open this guide</h3>
+        <ul>
+            <li>Click <strong>⚙️ Settings</strong> → under <strong>Help</strong>, click <strong>📖 User Guide</strong>.</li>
+            <li>Or click the small <strong>📖</strong> book button at the far left of the tabs row.</li>
+        </ul>
+        <h3>Make your own PDF copy</h3>
+        <ol>
+            <li>Click <strong>🖨️ Save as PDF / Print</strong> at the top of this guide.</li>
+            <li>Chrome's print window opens. Next to <strong>Destination</strong>, click the drop-down and choose <strong>Save as PDF</strong>.</li>
+            <li>Click <strong>Save</strong>, pick where to keep it (for example your Desktop), and click <strong>Save</strong> again.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>To keep a copy on your Desktop: 🖨️ Save as PDF / Print → Destination: <strong>Save as PDF</strong> → <strong>Save</strong> → choose <strong>Desktop</strong> → <strong>Save</strong>. Double-click the new PDF to read it any time, even without NestlyTab.</p>
+        </div>
+        <div class="tip-box">💡 To print on paper instead, choose your printer as the Destination. The pages print in black and white-friendly layout without the purple background.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="getting-started">
+        <h2>🚀 Getting Started</h2>
+        <p>After installing NestlyTab from the Chrome Web Store:</p>
+        <ol>
+            <li>A Welcome page opens automatically the first time you install it.</li>
+            <li>Read the data disclosure and click <strong>"I Understand"</strong> to accept. (Click <strong>"Read Full Privacy Policy"</strong> on that page to see every detail.)</li>
+            <li>Every new tab you open from then on will show NestlyTab.</li>
+            <li>Start adding bookmarks using the form at the top of the page.</li>
+        </ol>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="layout">
+        <h2>🗂️ Understanding the Layout</h2>
+        <p>NestlyTab has three main areas, stacked top to bottom:</p>
+        <ul>
+            <li><strong>Toolbar</strong> — the row at the very top. On the left is the form for adding a bookmark. On the right are the Search box, the 🌓 Dark Mode button, the <strong>🗂️ Save Open Tabs</strong> button, and the <strong>⚙️ Settings</strong> menu.</li>
+            <li><strong>Tabs row</strong> — just below the toolbar. This is where you organize your columns into separate named tabs, like Personal, Work, or Shopping. The 📖 guide button (this page!) lives here too, just to the left of your first tab.</li>
+            <li><strong>Columns</strong> — the main area below the tabs. Each column holds a group of related bookmarks.</li>
+        </ul>
+        <h3>The ⚙️ Settings menu</h3>
+        <p>Click <strong>⚙️ Settings</strong> to open it. Inside you'll find:</p>
+        <ul>
+            <li><strong>Settings:</strong> Open bookmarks in the same tab, Show longer bookmark names, Always show bookmark buttons, Column width, Reset column widths, Show "Recently Used" column</li>
+            <li><strong>Backup:</strong> Export, Import, Auto-export, Recover</li>
+            <li><strong>Add bookmarks:</strong> Import Chrome Bookmarks, Bulk Import URLs, New checklist column</li>
+            <li><strong>Clean up:</strong> Find Duplicates, Check for Dead Links</li>
+            <li><strong>Help:</strong> User Guide, Cloud Sync Instructions, Privacy Policy</li>
+        </ul>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>To make a backup file: click <strong>⚙️ Settings</strong> → click <strong>📤 Export</strong>. A file named something like <code>nestlytab-backup.json</code> downloads to your Downloads folder. Click the <strong>×</strong> at the top right of the menu to close it.</p>
+        </div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="adding-bookmarks">
+        <h2>➕ Adding Bookmarks</h2>
+        <h3>Method 1: Top Form</h3>
+        <p>Fill in the three fields in the toolbar and click <strong>Add Link</strong>:</p>
+        <ul>
+            <li><strong>Site Name</strong> — the display name for your bookmark</li>
+            <li><strong>URL</strong> — the full web address (must start with <code>https://</code>)</li>
+            <li><strong>Column Name</strong> — type an existing column name to add to it, or type a new name to create a new column</li>
+        </ul>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>Site Name: <code>Gmail</code> &nbsp;·&nbsp; URL: <code>https://gmail.com</code> &nbsp;·&nbsp; Column Name: <code>Email</code><br>
+            Click Add Link — a new "Email" column appears (or Gmail is added to it if it already exists) with a Gmail bookmark inside.</p>
+        </div>
+        <h3>Method 2: Right-Click Quick Add</h3>
+        <p>Right-click any webpage or link → select <strong>"Add to NestlyTab"</strong> → a popup lets you choose the tab and column to save it to.</p>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="columns">
+        <h2>📊 Managing Columns</h2>
+        <p>Each column has a header bar with several controls:</p>
+        <table>
+            <tr><th>Button</th><th>Function</th></tr>
+            <tr><td>☐ (checkbox)</td><td>Select/deselect all bookmarks in the column</td></tr>
+            <tr><td>🎨</td><td>Open the color picker to customize column colors</td></tr>
+            <tr><td>◀ ▶</td><td>Move the column one spot left or right</td></tr>
+            <tr><td>⋯</td><td>More: 💾 Save open tabs here, 📤 Share this column, ✅ Make this a checklist (see <a href="#column-menu">Column ⋯ Menu</a>)</td></tr>
+            <tr><td>⇅</td><td>Sort bookmarks by name (A→Z or Z→A) or by web address (A→Z or Z→A)</td></tr>
+            <tr><td>🗑️</td><td>Delete the column and all its bookmarks (you can Undo for 5 seconds)</td></tr>
+            <tr><td>− / +</td><td>Collapse or expand the column</td></tr>
+        </table>
+
+        <h3>Moving a Column Left or Right</h3>
+        <ol>
+            <li>Find the small <strong>◀</strong> and <strong>▶</strong> arrows on the column's header bar.</li>
+            <li>Click <strong>◀</strong> to move the column one spot to the left, or <strong>▶</strong> to move it one spot to the right.</li>
+            <li>Keep clicking until it's where you want it. The new order saves automatically.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>Your columns are <code>Email</code> · <code>News</code> · <code>Shopping</code>. Click <strong>◀</strong> on the Shopping column twice — now they read <code>Shopping</code> · <code>Email</code> · <code>News</code>.</p>
+        </div>
+        <p>The first column has no ◀ arrow and the last column has no ▶ arrow, because they can't go any further.</p>
+
+        <h3>Editing a Bookmark's Name or Web Address</h3>
+        <ol>
+            <li>Point at the bookmark with your mouse. Small buttons appear on its right: ✎ edit, 📝 notes and 🗑️ delete. (To keep them showing all the time, turn on <strong>Always show bookmark buttons</strong> in <a href="#settings">Settings</a>.)</li>
+            <li>Click the <strong>✎</strong> pencil. An <strong>Edit bookmark</strong> window opens.</li>
+            <li>Change the <strong>Name</strong>, the <strong>Web address</strong>, or both.</li>
+            <li>Click <strong>Save</strong> (or press Return).</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>A contest site moved from <code>https://oldsite.com</code> to <code>https://newsite.com</code>. Click ✎ on its bookmark, replace the web address with <code>newsite.com</code>, and click Save. NestlyTab adds the <code>https://</code> for you.</p>
+        </div>
+        <div class="tip-box">💡 Just want to see a bookmark's full name or address? Hover over it for a second.</div>
+
+        <h3 id="column-width">Column Width</h3>
+        <p><strong>All columns:</strong> click <strong>⚙️ Settings</strong> and choose a <strong>Column width</strong>: Narrow, Normal, Wide or Extra wide.</p>
+        <p><strong>Just one column:</strong> point at the small lines in the column's <strong>bottom-right corner</strong>, then click and drag right to make it wider (or left to make it narrower). NestlyTab remembers that column's width.</p>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>Your "Sweeps Sites" bookmarks have long names. Drag that column's bottom-right corner to the right until the names fit. A message says <code>Width of "Sweeps Sites" saved</code>. To undo it, click <strong>⚙️ Settings</strong> → <strong>↺ Reset column widths</strong>.</p>
+        </div>
+        <div class="tip-box">💡 A long column name is shortened with "…" so the column's buttons, including 🗑️, always stay visible. Point at the name to see all of it.</div>
+
+        <h3>Renaming a Column</h3>
+        <p>Double-click the column name to edit it inline.</p>
+
+        <h3>Dragging Bookmarks</h3>
+        <p>Click and drag any bookmark to reorder it within its column, or drop it onto a different column to move it there.</p>
+
+        <h3>Selecting Multiple Bookmarks</h3>
+        <ul>
+            <li>Click the ☐ checkbox in the column header to select all bookmarks in that column.</li>
+            <li>Hold <code>Ctrl</code> (Windows) or <code>Cmd</code> (Mac) and click individual bookmarks to select multiple.</li>
+            <li>A blue bar appears with <strong>Open</strong>, <strong>Delete</strong> and <strong>Clear</strong> buttons for everything you selected. You can also drag a selected group to another column.</li>
+        </ul>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="tabs">
+        <h2>🗂️ Managing Tabs</h2>
+        <p>Tabs appear as a row of buttons below the toolbar. Each tab has its own set of columns.</p>
+
+        <h3>Creating a Tab</h3>
+        <p>Click <strong>"+ Add Tab"</strong> at the right end of the tabs row and enter a name.</p>
+
+        <h3>Switching Tabs</h3>
+        <p>Click any tab name to switch to it.</p>
+        <h3>Jumping to Any Tab (▾ list)</h3>
+        <p>If you have more tabs than fit on the screen, click the <strong>▾</strong> button at the right end of the tabs row. A list of all your tabs appears, with the number of bookmarks in each. Click a tab's name to jump to it.</p>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>Your "Scam Check" tab is off the right edge of the screen. Click <strong>▾</strong> → click <strong>Scam Check</strong>. NestlyTab switches to it and scrolls the tabs row so you can see it.</p>
+        </div>
+
+        <h3>Renaming a Tab</h3>
+        <p>Double-click the tab name to rename it.</p>
+
+        <h3>Moving a Tab Left or Right</h3>
+        <ol>
+            <li>Click the tab you want to move so it's the selected tab.</li>
+            <li>Small <strong>◀</strong> and <strong>▶</strong> arrows appear on either side of its name.</li>
+            <li>Click <strong>◀</strong> to move it left or <strong>▶</strong> to move it right. The order saves automatically, even after you close Chrome.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>Your tabs are <code>Default</code> · <code>Work</code> · <code>Personal</code>. Click <strong>Personal</strong>, then click its <strong>◀</strong> arrow once — now they read <code>Default</code> · <code>Personal</code> · <code>Work</code>.</p>
+        </div>
+
+        <h3>Deleting a Tab</h3>
+        <div class="tip-box">⚠️ Click the × next to the tab name, then click OK. This deletes the tab and every column and bookmark inside it. If you change your mind, click <strong>Undo</strong> in the message at the bottom-right within 5 seconds.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="bulk-import">
+        <h2>📋 Bulk Import URLs</h2>
+        <p>Import a large list of URLs all at once instead of adding them one by one.</p>
+        <ol>
+            <li>Click <strong>⚙️ Settings</strong>, then click <strong>"📋 Bulk Import URLs"</strong>.</li>
+            <li>Choose which Tab and Column to import into (or create a new column).</li>
+            <li>Choose your input method — paste text, or upload a file.</li>
+        </ol>
+
+        <h3>📝 Paste Text</h3>
+        <p>Type or paste URLs directly into the text box, one per line:</p>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p><code>https://google.com</code><br>
+            <code>https://youtube.com</code><br>
+            <code>My Favorite Site | https://example.com</code></p>
+        </div>
+        <ul>
+            <li><strong>Plain URL</strong> — the site's domain name is used as the bookmark title.</li>
+            <li><strong>Name | URL format</strong> — the text before the <code>|</code> becomes the bookmark title.</li>
+        </ul>
+
+        <h3>📁 Upload a File</h3>
+        <p>Click <strong>"📁 Upload .txt / .csv File"</strong> to import from a saved file.</p>
+        <div class="example-box">
+            <span class="label">.TXT EXAMPLE</span>
+            <p><code>https://google.com</code><br><code>News Site | https://news.example.com</code></p>
+        </div>
+        <div class="example-box">
+            <span class="label">.CSV EXAMPLE</span>
+            <p><code>Name, URL</code><br><code>Google, https://google.com</code><br><code>YouTube, https://youtube.com</code></p>
+            <p>(Columns can also be reversed: <code>URL, Name</code>. Header rows are detected and skipped automatically.)</p>
+        </div>
+        <p>The dialog shows a live count of detected URLs before you import. Click <strong>"✅ Import URLs"</strong> to add them all at once.</p>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="colors">
+        <h2>🎨 Customizing Colors</h2>
+        <p>Each column has three color areas you can customize independently:</p>
+        <ol>
+            <li>Click the 🎨 button on any column header.</li>
+            <li>The color picker opens centered over the column.</li>
+            <li>Click the color swatch next to:
+                <ul>
+                    <li><strong>Header</strong> — changes the column header bar color</li>
+                    <li><strong>Background</strong> — changes the column body/background color</li>
+                    <li><strong>Links</strong> — changes the color of all bookmark rows in that column</li>
+                </ul>
+            </li>
+            <li>A color wheel appears — pick any color you like.</li>
+            <li>Click <strong>RESET ALL</strong> to restore the column to its default colors, or click × to close the color picker.</li>
+        </ol>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="search">
+        <h2>🔍 Search</h2>
+        <p>Type in the <strong>Search links...</strong> box in the toolbar. Two things happen:</p>
+        <ul>
+            <li>On the tab you're viewing, matching bookmarks are highlighted and the rest are hidden.</li>
+            <li>A list drops down under the search box showing matches from <strong>every</strong> tab, each labeled with its tab and column (for example <code>Accounts › Banking</code>).</li>
+        </ul>
+        <p>In that list, click a bookmark to open it, or click <strong>Go to tab</strong> to switch to the tab it's in. Clear the search box to show everything again.</p>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>You're on the Personal tab and type <code>bank</code>. The list shows <code>My Bank — Accounts › Banking</code>. Click it to open your bank's website, or click <strong>Go to tab</strong> to jump to the Accounts tab.</p>
+        </div>
+        <div class="tip-box">💡 Press the <code>/</code> key to jump to the search box.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="themes">
+        <h2>🌙 Themes (Light &amp; Dark Mode)</h2>
+        <p>Click the 🌓 button in the toolbar to toggle between Light and Dark mode. Your preference is saved and remembered the next time you open NestlyTab.</p>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="notes">
+        <h2>📝 Notes on Bookmarks</h2>
+        <p>You can attach a personal note to any bookmark:</p>
+        <ol>
+            <li>Hover over a bookmark — small action icons appear on the right.</li>
+            <li>Click the 📝 (notepad) icon to open the Notes editor. (The ✎ pencil is for editing the bookmark's name and web address.)</li>
+            <li>Type your note and click Save.</li>
+            <li>A bookmark with a saved note shows a highlighted 📝 icon. Click it again to view, edit, or clear the note.</li>
+        </ol>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="export-import">
+        <h2>💾 Exporting &amp; Importing Your Data</h2>
+        <h3>Export</h3>
+        <p>Click <strong>⚙️ Settings</strong>, then <strong>"📤 Export"</strong> to download a <code>.json</code> file of all your tabs, columns, and bookmarks. Save this file somewhere safe as a manual backup.</p>
+        <h3>Import</h3>
+        <p>Click <strong>⚙️ Settings</strong>, then <strong>"📥 Import"</strong> and select a previously exported <code>.json</code> file to restore your data. This replaces your current data, so export first if you want to keep what you currently have.</p>
+        <div class="tip-box">💡 Tip: Use Export/Import to move your NestlyTab data to a different computer.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="auto-export">
+        <h2>⏱️ Auto-Export Backups</h2>
+        <p>NestlyTab can automatically download a backup file on a regular schedule:</p>
+        <ol>
+            <li>Click <strong>⚙️ Settings</strong>.</li>
+            <li>Check the <strong>"Auto-export"</strong> box.</li>
+            <li>In the drop-down next to it, choose how often: every 12 hours, daily, every 3 days, or weekly.</li>
+            <li>Backups then download automatically in the background on that schedule.</li>
+        </ol>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="chrome-import">
+        <h2>📚 Importing Chrome Bookmarks</h2>
+        <p>Bring your existing Chrome bookmarks into NestlyTab:</p>
+        <ol>
+            <li>Click <strong>⚙️ Settings</strong>, then click <strong>"📚 Import Chrome Bookmarks"</strong>.</li>
+            <li>NestlyTab reads your Chrome bookmark folders.</li>
+            <li>Each bookmark folder becomes a column, and every bookmark inside it is imported as a link.</li>
+        </ol>
+        <div class="tip-box">💡 Tip: Run this once when you first install NestlyTab to quickly populate it with your existing bookmarks.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="recover">
+        <h2>🔄 Recovering Lost Data</h2>
+        <p>NestlyTab automatically saves a copy of your bookmarks once a day and keeps the <strong>14 most recent days</strong>. If something goes wrong:</p>
+        <ol>
+            <li>Click <strong>⚙️ Settings</strong>, then click <strong>"🔄 Recover"</strong>.</li>
+            <li>A list of saved copies appears, each with its date and how many bookmarks it has.</li>
+            <li>Click the one you want to go back to.</li>
+            <li>Click <strong>OK</strong> to confirm. Your bookmarks are replaced with that saved copy.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>On Friday you notice a column went missing sometime this week. Open Recover and you might see <code>Backup from Mon, Nov 23, 2026 (4 tabs, 212 bookmarks)</code>. Click it, then OK — your bookmarks are back the way they were on Monday.</p>
+        </div>
+        <div class="tip-box">💡 Just deleted something a moment ago? Use <strong>Undo</strong> instead — it's quicker. See <a href="#undo">Undo a Delete</a>.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="save-open-tabs">
+        <h2>🗂️ Save Open Tabs</h2>
+        <p>Have a bunch of websites open that you want to keep? Save them all at once:</p>
+        <ol>
+            <li>Click <strong>🗂️ Save Open Tabs</strong> in the toolbar (or press the <code>S</code> key).</li>
+            <li>A box asks for a column name. A name with today's date is filled in for you — keep it or type your own.</li>
+            <li>Click <strong>OK</strong>. A new column appears in the tab you're viewing, holding every website open in this Chrome window.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>You have Amazon, Walmart and Target open while gift shopping. Click 🗂️ Save Open Tabs, type <code>Gift Ideas</code>, and click OK. A "Gift Ideas" column appears with all three stores in it. Now you can close those tabs without losing them.</p>
+        </div>
+        <div class="tip-box">💡 Chrome's own pages (like Settings) and NestlyTab pages are skipped. Your open tabs are not closed.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="toolbar-button">
+        <h2>🧩 The NestlyTab Toolbar Button</h2>
+        <p>Save things to NestlyTab from any website, without opening a new tab.</p>
+        <h3>Pin the button (one time)</h3>
+        <ol>
+            <li>Click the <strong>puzzle piece</strong> 🧩 at the top right of Chrome.</li>
+            <li>Find <strong>NestlyTab</strong> in the list and click the <strong>pin</strong> 📌 next to it. The NestlyTab icon now stays in Chrome's toolbar.</li>
+        </ol>
+        <h3>Save the page you're on</h3>
+        <ol>
+            <li>Click the <strong>NestlyTab icon</strong> in Chrome's toolbar. A small window opens.</li>
+            <li>Under <strong>Where to save</strong>, pick the <strong>Tab</strong> and <strong>Column</strong>. To make a new column, pick <strong>+ New column…</strong> and type its name.</li>
+            <li>Change the <strong>Name</strong> if you like, then click <strong>💾 Save this page</strong>.</li>
+        </ol>
+        <h3>Save some of your open tabs</h3>
+        <p>In the same window, under <strong>Open tabs in this window</strong>, untick any tabs you don't want, then click <strong>🗂️ Save … selected tabs</strong>.</p>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>You're on a "Win a Car" contest page. Click the NestlyTab icon → Tab: <code>Personal</code>, Column: <code>Sweeps Sites</code> → click <strong>Save this page</strong>. The window says <code>✓ Saved "Win a Car Sweepstakes" to Personal › Sweeps Sites</code>. Next time you open the button, it remembers the tab and column you used.</p>
+        </div>
+        <div class="tip-box">💡 Chrome's own pages (like Settings or a new tab) can't be saved. If NestlyTab is open in another tab, the new bookmark shows up there right away.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="column-menu">
+        <h2>⋯ Column Menu: Save Tabs Here &amp; Share</h2>
+        <p>Each column header has a <strong>⋯</strong> button (just left of the 🗑️). Click it for three choices:</p>
+        <h3>💾 Save open tabs here</h3>
+        <ol>
+            <li>Click <strong>⋯</strong> on the column, then <strong>💾 Save open tabs here…</strong>.</li>
+            <li>A window lists the websites open in this Chrome window. Tabs already in this column start unticked.</li>
+            <li>Tick the ones you want (or use <strong>Select all</strong> / <strong>Select none</strong>), then click <strong>Save</strong>.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>You have three contest sites and Amazon open. On your "Sweeps Sites" column click ⋯ → Save open tabs here → untick Amazon → Save. Only the three contest sites are added.</p>
+        </div>
+        <h3>📤 Share this column</h3>
+        <p>Click <strong>⋯</strong> → <strong>📤 Share this column…</strong>. A window shows the column as a neat list, with three buttons:</p>
+        <ul>
+            <li><strong>📋 Copy list</strong> — copies the names and web addresses so you can paste them into an email, a message, or a Facebook post.</li>
+            <li><strong>📋 Copy for Bulk Import</strong> — copies them in the <code>Name | web address</code> form another NestlyTab user can paste into Bulk Import.</li>
+            <li><strong>💾 Download file</strong> — saves a small <code>.txt</code> file to your Downloads folder that someone else can load with <strong>⚙️ Settings → 📋 Bulk Import URLs</strong>.</li>
+        </ul>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>To share your favorite contest sites with a friend: ⋯ → Share this column → <strong>Copy list</strong>, then paste into your Facebook post. Nothing is uploaded — you choose where it goes.</p>
+        </div>
+        <h3>✅ Make this a checklist</h3>
+        <p>Turns the column into a checklist. See <a href="#checklists">Checklists</a>.</p>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="checklists">
+        <h2>✅ Checklists</h2>
+        <p>A checklist column is a simple to-do list. Each item has a tick box.</p>
+        <h3>Make a new checklist</h3>
+        <ol>
+            <li>Click <strong>⚙️ Settings</strong> → <strong>✅ New checklist column</strong>.</li>
+            <li>Type a name (for example <code>Today</code>) and click <strong>OK</strong>.</li>
+            <li>Click in the <strong>+ Add item</strong> box at the bottom of the new column, type a to-do, and press <strong>Return</strong>. Keep typing to add more.</li>
+        </ol>
+        <p>Or turn an existing column into a checklist: click its <strong>⋯</strong> → <strong>✅ Make this a checklist</strong>. Click ⋯ → <strong>🔖 Turn checklist off</strong> to go back.</p>
+        <h3>Ticking items off</h3>
+        <p>Click an item's tick box (or click the item itself if it's plain text). Done items are crossed out. Click again to un-tick.</p>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>In your "Today" checklist, type <code>Enter Fooji daily</code> and press Return, then paste <code>https://iwin.example</code> and press Return. The first is a plain to-do; the second is a link you can click to open. When you've entered Fooji, tick its box — it's crossed out.</p>
+        </div>
+        <div class="tip-box">💡 To add a link with your own name, type <code>Name | web address</code>, for example <code>iWIN | iwin.com</code>. Use the ✎ pencil to rename an item or add a web address later.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="undo">
+        <h2>↩️ Undo a Delete</h2>
+        <p>Whenever you delete a bookmark, a column, a tab, or several selected bookmarks, a dark message appears at the bottom-right of the screen with an <strong>Undo</strong> button. It counts down from 5.</p>
+        <ol>
+            <li>Delete something.</li>
+            <li>Within 5 seconds, click <strong>Undo</strong> in the message.</li>
+            <li>Everything you just deleted comes right back.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>You click 🗑️ on your "Gmail" bookmark by accident. The message says <code>🗑️ Deleted "Gmail"  [Undo (5)]</code>. Click <strong>Undo</strong> and Gmail is back in its column.</p>
+        </div>
+        <div class="tip-box">💡 Single bookmarks are deleted right away (no "Are you sure?" window) because you can Undo. Columns and tabs still ask first, since they hold more.<br>Missed the 5 seconds? Use <a href="#recover">Recover</a> to go back to an earlier day.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="recent">
+        <h2>🕘 Recently Used</h2>
+        <p>Turn this on to keep your everyday sites one click away:</p>
+        <ol>
+            <li>Click <strong>⚙️ Settings</strong>.</li>
+            <li>Click <strong>Show "Recently Used" column</strong> so it's checked.</li>
+            <li>A <strong>🕘 Recently Used</strong> column appears at the left of every tab, listing the last 10 bookmarks you opened, newest at the top.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>This morning you opened Gmail, then Facebook. Recently Used shows <code>Facebook</code> first and <code>Gmail</code> second. Click either one to open it again.</p>
+        </div>
+        <div class="tip-box">💡 Click <strong>Clear</strong> at the top of the column to empty the list. Your bookmarks aren't touched. The column hides while you search.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="duplicates">
+        <h2>🔍 Find Duplicates</h2>
+        <p>Finds any website you've saved more than once, in any tab or column.</p>
+        <ol>
+            <li>Click <strong>⚙️ Settings</strong>, then click <strong>🔍 Find Duplicates</strong>.</li>
+            <li>A window lists each website that's saved more than once, and shows where each copy lives (Tab › Column).</li>
+            <li>The first copy is marked <strong>✔ Keep</strong>. Click <strong>Remove</strong> next to any extra copy, or click <strong>Remove all extra copies</strong> at the bottom.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>The window shows:<br>
+            <code>Default › Email — Gmail</code> ✔ Keep<br>
+            <code>Work › Daily — Gmail</code> [Remove]<br>
+            Click <strong>Remove</strong> and the second Gmail is gone. Changed your mind? Click <strong>Undo</strong> within 5 seconds.</p>
+        </div>
+        <div class="tip-box">💡 Small differences are ignored, so <code>https://www.amazon.com/</code> and <code>http://amazon.com</code> count as the same website.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="dead-links">
+        <h2>🩺 Check for Dead Links</h2>
+        <p>Checks every bookmark to see if its website still answers.</p>
+        <ol>
+            <li>Click <strong>⚙️ Settings</strong>, then click <strong>🩺 Check for Dead Links</strong>.</li>
+            <li>A progress bar shows how far along it is. With lots of bookmarks this can take a minute or two. Click <strong>Stop</strong> any time.</li>
+            <li>When it's finished, you'll see a list of bookmarks whose website didn't answer.</li>
+            <li>Click <strong>Open</strong> to look at one yourself, or <strong>Remove</strong> to delete it.</li>
+        </ol>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>Results: <code>Default › Contests — Old Giveaway Site</code> [Open] [Remove]. You click Open, see "This site can't be reached", and click <strong>Remove</strong>.</p>
+        </div>
+        <div class="tip-box">💡 Websites can be down for a short time, so it's a good idea to click <strong>Open</strong> before removing. This check only asks each website "are you there?" — it doesn't read the pages or send them any of your information.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="quick-add">
+        <h2>🖱️ Right-Click Quick Add</h2>
+        <p>While browsing any website:</p>
+        <ol>
+            <li>Right-click anywhere on the page (or right-click a specific link).</li>
+            <li>Select <strong>"Add to NestlyTab"</strong> from the context menu.</li>
+            <li>A new NestlyTab page opens with the "Add to NestlyTab" window showing.</li>
+            <li>Edit the title if needed, choose the tab and column, and click Save Bookmark.</li>
+        </ol>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="shortcuts">
+        <h2>⌨️ Keyboard Shortcuts</h2>
+        <table>
+            <tr><th>Shortcut</th><th>Action</th></tr>
+            <tr><td><code>/</code></td><td>Jump to the search box</td></tr>
+            <tr><td><code>S</code></td><td>Save all open tabs into a new column</td></tr>
+            <tr><td><code>N</code></td><td>Jump to the Site Name box to add a bookmark</td></tr>
+            <tr><td><code>C</code></td><td>Jump to the Column Name box</td></tr>
+            <tr><td><code>T</code></td><td>Create a new tab</td></tr>
+            <tr><td><code>↑</code> / <code>↓</code></td><td>Move the highlight up or down through your bookmarks</td></tr>
+            <tr><td><code>Enter</code> or <code>Space</code></td><td>Open the highlighted / selected bookmarks</td></tr>
+            <tr><td><code>Delete</code> (Windows) / <code>delete</code> (Mac)</td><td>Delete the selected bookmarks (Undo available for 5 seconds)</td></tr>
+            <tr><td><code>Ctrl+A</code> / <code>Cmd+A</code></td><td>Select all bookmarks in the current tab</td></tr>
+            <tr><td><code>Escape</code></td><td>Clear your selection / close the Settings menu, the tab list or the search list / cancel a pop-up window</td></tr>
+            <tr><td>Middle-click (mouse wheel)</td><td>Open a bookmark in a new tab, even when "same tab" is on</td></tr>
+        </table>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>Press <code>/</code>, type <code>bank</code> to find your bank bookmark, then click it to open it.</p>
+        </div>
+        <div class="tip-box">💡 Shortcuts are paused while you're typing in a box (like Search or Notes) or while a pop-up window is open, so your typing never triggers them by accident.</div>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="section" id="privacy">
+        <h2>🔒 Privacy &amp; Data Storage</h2>
+        <p>NestlyTab is built with privacy as a core principle. You can read the full <a href="privacy.html" target="_blank">Privacy Policy</a> any time — it's built right into NestlyTab, so it opens even without an internet connection.</p>
+        <div class="example-box">
+            <span class="label">EXAMPLE</span>
+            <p>To open the Privacy Policy: click <strong>⚙️ Settings</strong> → scroll to <strong>Help</strong> → click <strong>🔒 Privacy Policy</strong>. It opens in a new tab.</p>
+        </div>
+
+        <div class="privacy-guarantee">
+            <div class="icon">✅</div>
+            <div class="privacy-text"><strong>All data stays on your device</strong><span>Stored in Chrome's local storage — nowhere else. Website icons now come from Chrome itself, so your bookmark list is never sent to Google or anyone else.</span></div>
+        </div>
+        <div class="privacy-guarantee">
+            <div class="icon">✅</div>
+            <div class="privacy-text"><strong>No servers</strong><span>NestlyTab has no backend, no cloud sync, no account required.</span></div>
+        </div>
+        <div class="privacy-guarantee">
+            <div class="icon">✅</div>
+            <div class="privacy-text"><strong>No tracking</strong><span>No analytics, no usage data collected.</span></div>
+        </div>
+        <div class="privacy-guarantee">
+            <div class="icon">✅</div>
+            <div class="privacy-text"><strong>No ads</strong><span>NestlyTab will never show advertisements.</span></div>
+        </div>
+        <div class="privacy-guarantee">
+            <div class="icon">✅</div>
+            <div class="privacy-text"><strong>Open source</strong><span>The full source code is available on GitHub.</span></div>
+        </div>
+
+        <p><strong>Check for Dead Links</strong> is the only feature that contacts websites, and only when you click it. It simply checks whether each bookmarked website answers — nothing about you is sent.</p>
+
+        <h3>Permissions Used</h3>
+        <table>
+            <tr><th>Permission</th><th>Why it's needed</th></tr>
+            <tr><td><code>storage</code></td><td>Save your bookmarks, settings, and backups locally</td></tr>
+            <tr><td><code>bookmarks</code></td><td>Read your existing Chrome bookmarks for import</td></tr>
+            <tr><td><code>tabs</code></td><td>Open NestlyTab for Quick Add, open this guide, and read your open tabs' names and addresses when you use Save Open Tabs, Save open tabs here, or the NestlyTab toolbar button</td></tr>
+            <tr><td><code>favicon</code></td><td>Show each website's little icon using Chrome's own saved icons</td></tr>
+            <tr><td><code>unlimitedStorage</code></td><td>Room to keep 14 days of automatic backups</td></tr>
+            <tr><td><code>contextMenus</code></td><td>Add the "Add to NestlyTab" right-click menu option</td></tr>
+            <tr><td><code>activeTab</code></td><td>Read the current page title and URL for Quick Add</td></tr>
+        </table>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+    </div>
+
+    <div class="footer">
+        <p>💬 Found a bug or have a question? Post it on NestlyTab's <a href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc/support" target="_blank" rel="noopener">Support page in the Chrome Web Store</a>.</p>
+        <p>NestlyTab v1.8.2 — Made with ❤️ for productivity lovers and power users everywhere</p>
+    </div>
+
+</div>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -5,9 +5,14 @@
 <title>TabTimer has moved</title>
 <meta name="robots" content="noindex">
 <script>
+  // NestlyTab pages live here: any /nestlytab address (any capitalization) goes to the NestlyTab home page
+  if (/^\/nestlytab(\/|$)/i.test(location.pathname)) {
+    location.replace('/NestlyTab/');
+  } else {
   // Old addresses like /TabTimer/thankyou.html go to the same page on tabtimerpro.com
   var p = location.pathname.replace(/^\/tabtimer\/?/i, '/');
   location.replace('https://tabtimerpro.com' + p + location.search + location.hash);
+  }
 </script>
 </head>
 <body style="font-family:sans-serif;text-align:center;padding:60px 20px;">
