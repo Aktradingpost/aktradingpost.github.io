@@ -36,6 +36,16 @@
         box-shadow: 0 6px 18px rgba(0,0,0,0.18);
     }
     .cta:hover { background: #f1edff; }
+    .browsers { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta.alt { background: rgba(255,255,255,0.14); color: #fff; border: 2px solid rgba(255,255,255,0.7); box-shadow: none; }
+    .cta.alt:hover { background: rgba(255,255,255,0.25); }
+    .get { background: #fff; border-radius: 14px; padding: 26px 28px; margin: 34px 0; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .get .row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+    .get a.store { flex: 1 1 200px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2d2d48; border: 2px solid #e4e1f5; border-radius: 12px; padding: 14px 16px; font-weight: 600; transition: border-color 0.15s, transform 0.15s; }
+    .get a.store:hover { border-color: #7c6be0; transform: translateY(-2px); }
+    .get a.store span.b { font-size: 26px; }
+    .get a.store small { display: block; font-weight: 400; color: #666; font-size: 13px; }
+    .get p.note { color: #666; font-size: 14px; margin-top: 12px; }
     .hero .small { display: block; margin-top: 12px; font-size: 14px; opacity: 0.9; }
     .shot {
         max-width: 1100px;
@@ -113,9 +123,12 @@
 <header class="hero">
     <img class="logo" src="assets/icon-128.png" alt="NestlyTab logo">
     <h1>NestlyTab</h1>
-    <p class="tag">Turn your Chrome new tab into a colorful, organized home for all your favorite websites.</p>
-    <a class="cta" href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc" target="_blank" rel="noopener">Add to Chrome — it's free</a>
-    <span class="small">Version 1.8.3 · Works in Google Chrome</span>
+    <p class="tag">Turn your new tab into a colorful, organized home for all your favorite websites.</p>
+    <div class="browsers">
+        <a class="cta" href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc" target="_blank" rel="noopener">Add to Chrome — it's free</a>
+        <a class="cta alt" href="https://addons.mozilla.org/firefox/addon/nestlytab/" target="_blank" rel="noopener">Add to Firefox</a>
+    </div>
+    <span class="small">Free for Google Chrome and Firefox · Chrome version 1.8.3</span>
 </header>
 
 <div class="shot">
@@ -143,10 +156,19 @@
         <p>Everything NestlyTab saves stays on your own computer. There are no accounts, no servers, no ads, and no tracking. Website icons come from Chrome itself, so your bookmark list is never sent to anyone. <a href="privacy.html">Read the Privacy Policy</a>.</p>
     </div>
 
+    <div class="get" id="get">
+        <h2 style="text-align:left;">Get NestlyTab for your browser</h2>
+        <div class="row">
+            <a class="store" href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc" target="_blank" rel="noopener"><span class="b">🟢</span><span>Google Chrome<small>Chrome Web Store</small></span></a>
+            <a class="store" href="https://addons.mozilla.org/firefox/addon/nestlytab/" target="_blank" rel="noopener"><span class="b">🦊</span><span>Firefox<small>Firefox Add-ons</small></span></a>
+        </div>
+        <p class="note">All versions are free. New features come to Chrome first, so the Firefox version may be a few updates behind.</p>
+    </div>
+
     <div class="start">
         <h2 style="text-align:left;">Get started in a minute</h2>
         <ol>
-            <li>Click <a href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc" target="_blank" rel="noopener"><strong>Add to Chrome</strong></a>, then click <strong>Add extension</strong>.</li>
+            <li>Click <a href="https://chromewebstore.google.com/detail/nestlytab/halidmjcbeejmldgmbmfbijgolfjjkbc" target="_blank" rel="noopener"><strong>Add to Chrome</strong></a> (or <a href="https://addons.mozilla.org/firefox/addon/nestlytab/" target="_blank" rel="noopener"><strong>Add to Firefox</strong></a>), then click <strong>Add extension</strong> (Firefox says <strong>Add</strong>).</li>
             <li>Open a new tab — NestlyTab appears.</li>
             <li>Type a <strong>Site Name</strong>, a <strong>web address</strong> and a <strong>Column Name</strong> at the top, then click <strong>Add Link</strong>.</li>
             <li>Or bring in your existing bookmarks: <strong>⚙️ Settings → 📚 Import Chrome Bookmarks</strong>.</li>
